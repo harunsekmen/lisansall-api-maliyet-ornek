@@ -1,6 +1,6 @@
 # Lisansall API token maliyet örneği
 
-API isteğinin tahmini metin token maliyetini USD ve TL olarak hesaplayan, yalnız Python standart kütüphanesini kullanan bir örnek. Fiyatları [Lisansall’ın kaynaklı CSV tablosundan](https://lisansall.com/api-token-maliyeti/fiyatlar.csv) okur. Her satırda sağlayıcı bağlantısı ve tarifenin son kontrol tarihi bulunur.
+API isteğinin tahmini metin token maliyetini USD ve TL olarak hesaplayan bir Python örneği. Fiyatları [yerel tarife tablosundan](tarifeler.csv) okur. Her satırda sağlayıcı bağlantısı ve tarifenin son kontrol tarihi bulunur. Fiyatlar geçmiş bir örnek kayıttır. Güncel hesap için sağlayıcının resmî tarifesini esas alın.
 
 ```bash
 python3 api-maliyet-ornek.py gpt-5-mini --requests 100 --input 1000 --cached 200 --output 400 --rate 50
@@ -19,5 +19,4 @@ TRY = USD × seçilen USD/TL kuru
 
 İlgili model için ayrı tarife varsa `--off-peak` kullanılabilir. Tarifeler sağlayıcıların yayımladığı metin tokenı fiyatlarıdır. Vergi, araç çağrısı, önbellek yazımı ve saklama gibi kalemler bu formülün dışındadır.
 
-- [Lisansall API token maliyet hesaplayıcısı](https://lisansall.com/api-token-maliyeti?utm_source=github&utm_medium=referral&utm_campaign=api_maliyeti)
-- [Python ve cURL ile ilk API isteği](https://lisansall.com/api-token-maliyeti/kurulum)
+- [Lisansall Yapay Zeka API sayfası](https://lisansall.com/yapay-zeka-api?utm_source=github&utm_medium=referral&utm_campaign=api_maliyeti)

@@ -1,10 +1,9 @@
-"""Print the estimated list-price cost of a text workload from Lisansall's CSV."""
+"""Estimate a text workload's list-price cost from a dated local tariff snapshot."""
 
 import argparse
 import csv
 from decimal import Decimal
-import io
-from urllib.request import Request, urlopen
+from pathlib import Path
 
 
 def nonnegative(value):
@@ -30,14 +29,13 @@ def main():
     if args.requests == 0 or not args.rate.is_finite() or args.rate <= 0:
         parser.error("requests and rate must be positive")
 
-    url = "https://lisansall.com/api-token-maliyeti/fiyatlar.csv"
-    request = Request(url, headers={"User-Agent": "Lisansall API cost example/1.0", "Accept": "text/csv"})
-    with urlopen(request, timeout=10) as response:
-        prices = list(csv.DictReader(io.TextIOWrapper(response, encoding="utf-8")))
+    snapshot = Path(__file__).with_name("tarifeler.csv")
+    with snapshot.open(encoding="utf-8", newline="") as source:
+        prices = list(csv.DictReader(source))
     applicable = {"off_peak"} if args.off_peak else {"standard", "peak"}
     row = next((r for r in prices if r["model_id"] == args.model and r["tariff"] in applicable), None)
     if row is None:
-        parser.error("model or tariff is unavailable in the public price table")
+        parser.error("model or tariff is unavailable in the local price snapshot")
 
     uncached_cost = (args.input - args.cached) * Decimal(row["input"])
     cached_cost = args.cached * Decimal(row["cached_input"])

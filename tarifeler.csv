@@ -1,0 +1,7 @@
+model_id,provider,tariff,unit,input,cached_input,output,verified_on,source
+gpt-5-mini,OpenAI,standard,USD/1M tokens,0.25,0.025,2,2026-12-28,https://developers.openai.com/api/docs/models/gpt-5-mini
+gpt-5.2,OpenAI,standard,USD/1M tokens,1.75,0.175,14,2026-12-28,https://developers.openai.com/api/docs/models/gpt-5.2
+claude-sonnet-5-6,Anthropic,standard,USD/1M tokens,2,0.1,10,2026-12-28,https://platform.claude.com/docs/en/about-claude/pricing
+gemini-3.5-flash-lite,Google,standard,USD/1M tokens,0.3,0.03,2.5,2026-12-28,https://aistudio.google.com/docs/pricing#gemini-3.5-flash-lite
+deepseek-flash,DeepSeek,peak,USD/1M tokens,0.3,0.006,1.2,2026-12-28,https://api-docs.deepseek.com/quick_start/pricing/
+deepseek-flash,DeepSeek,off_peak,USD/1M tokens,0.15,0.003,0.6,2026-12-28,https://api-docs.deepseek.com/quick_start/pricing/
